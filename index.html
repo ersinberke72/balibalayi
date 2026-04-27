@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌴 Bali Seyahat Planı — 13–18 Haziran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root{
+  --cream:#FDFAF3;--sand:#F0E4C8;--green-dark:#1B3F2E;
+  --green-light:#52B788;--coral:#C1440E;
+  --text-dark:#1A1A1A;--text-mid:#4A4A4A;--text-light:#8A8A8A;
+  --day1:#3DAA6E;--day2:#E8A020;--day3:#E05540;
+  --day4:#3A7BD5;--day5:#8B5CF6;--day6:#0EA5A0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-dark);line-height:1.6;}
+.hero{background:var(--green-dark);color:white;padding:64px 40px 52px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(82,183,136,.18) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(45,106,79,.4) 0%,transparent 50%);}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:6px 20px;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:22px;position:relative;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,10vw,7rem);font-weight:700;line-height:.85;margin-bottom:18px;position:relative;letter-spacing:-2px;}
+.hero h1 em{font-style:italic;color:var(--green-light);}
+.hero-sub{font-size:.95rem;opacity:.65;margin-bottom:36px;position:relative;letter-spacing:1px;}
+.hero-stats{display:flex;justify-content:center;gap:48px;position:relative;flex-wrap:wrap;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:var(--green-light);line-height:1;}
+.stat-label{font-size:.68rem;opacity:.55;text-transform:uppercase;letter-spacing:2px;}
+.must-banner{background:linear-gradient(135deg,#7C3AED,#C1440E);padding:20px 40px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.must-banner .mb-label{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:rgba(255,255,255,.75);white-space:nowrap;}
+.must-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 13px;color:white;font-size:.78rem;font-weight:600;}
+.hotel-strip{background:var(--green-dark);padding:22px 40px;display:flex;align-items:center;gap:36px;flex-wrap:wrap;}
+.hotel-strip-label{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:rgba(255,255,255,.45);white-space:nowrap;}
+.h-item{display:flex;align-items:center;gap:10px;}
+.h-dot{width:11px;height:11px;border-radius:50%;}
+.h-info strong{display:block;color:white;font-size:.88rem;}
+.h-info small{color:rgba(255,255,255,.45);font-size:.7rem;}
+.cat-legend{background:white;border-bottom:1px solid #EEE;padding:13px 40px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+.cl-label{font-size:.67rem;color:var(--text-light);text-transform:uppercase;letter-spacing:1.5px;margin-right:4px;}
+.cl-item{display:flex;align-items:center;gap:4px;font-size:.74rem;color:var(--text-mid);}
+.container{max-width:1080px;margin:0 auto;padding:0 24px;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:600;color:var(--green-dark);margin-bottom:6px;}
+.section-sub{color:var(--text-light);font-size:.82rem;margin-bottom:24px;}
+.day-filter{display:flex;gap:8px;flex-wrap:wrap;margin:40px 0 18px;}
+.fbtn{padding:8px 16px;border-radius:20px;border:2px solid currentColor;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;transition:all .18s;}
+.fbtn.active,.fbtn:hover{color:white!important;background:currentColor;}
+.days-grid{display:grid;gap:20px;}
+.day-card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 2px 18px rgba(0,0,0,.06);border-left:5px solid;transition:transform .2s,box-shadow .2s;}
+.day-card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.1);}
+.day-header{padding:18px 22px 15px;display:flex;align-items:flex-start;gap:14px;border-bottom:1px solid #F2F2F2;}
+.day-num{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:700;line-height:1;opacity:.1;min-width:56px;}
+.day-info .date{font-size:.7rem;color:var(--text-light);text-transform:uppercase;letter-spacing:1.5px;}
+.day-info h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--green-dark);}
+.day-meta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+.region-badge{display:inline-block;padding:4px 11px;border-radius:10px;font-size:.67rem;font-weight:600;color:white;white-space:nowrap;}
+.night-badge{font-size:.67rem;color:var(--text-light);background:#F5F5F5;padding:3px 10px;border-radius:10px;white-space:nowrap;}
+.stops{padding:14px 22px;}
+.stop{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #F8F8F8;align-items:flex-start;}
+.stop:last-child{border-bottom:none;}
+.smarker{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;margin-top:2px;width:30px;}
+.snum{width:28px;height:28px;border-radius:50%;color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.68rem;}
+.scat-sym{font-size:.78rem;line-height:1;}
+.sname{font-weight:500;font-size:.9rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;}
+.sbadge{font-size:.62rem;padding:2px 7px;border-radius:6px;font-weight:500;}
+.sbadge-must{background:#FFF0F0;color:#C1440E;border:1px solid #FFD0D0;}
+.sbadge-add{background:#FFF8E1;color:#856404;border:1px solid #FFE082;}
+.sbadge-cat{background:#F0F0F0;color:var(--text-light);}
+.stip{font-size:.78rem;color:var(--text-light);}
+.stip.hot{color:#C1440E;font-weight:500;}
+.stime{font-size:.7rem;color:var(--text-light);margin-bottom:2px;}
+.flight-stop{color:var(--coral);font-weight:600;}
+.map-sec{padding:52px 0;background:var(--sand);}
+#bali-map{height:540px;border-radius:16px;box-shadow:0 6px 32px rgba(0,0,0,.14);overflow:hidden;}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:13px;}
+.leg{display:flex;align-items:center;gap:7px;font-size:.77rem;color:var(--text-mid);}
+.leg-dot{width:11px;height:11px;border-radius:50%;}
+.map-cat-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(0,0,0,.08);}
+.mcl{font-size:.73rem;color:var(--text-mid);}
+.cat-sec{padding:52px 0;}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
+.cat-card{background:white;border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);}
+.cat-card h4{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--green-dark);margin-bottom:12px;}
+.ci{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #F5F5F5;font-size:.81rem;color:var(--text-mid);}
+.ci:last-child{border-bottom:none;}
+.cdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.ci-note{font-size:.71rem;color:var(--text-light);font-style:italic;padding:4px 0;}
+.must-tag{font-size:.6rem;color:#C1440E;background:#FFF0F0;border:1px solid #FFD0D0;padding:1px 5px;border-radius:5px;font-weight:600;}
+.hotel-sec{padding:52px 0;background:var(--green-dark);color:white;}
+.hotel-sec .section-title{color:white;}
+.hotel-sec .section-sub{color:rgba(255,255,255,.45);}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px;}
+.hcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:22px;}
+.hcard h4{font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:2px;}
+.hcard .hnights{font-size:.72rem;opacity:.45;margin-bottom:13px;}
+.hopt{padding:8px 12px;background:rgba(255,255,255,.05);border-radius:9px;margin-bottom:7px;font-size:.81rem;}
+.hopt strong{display:block;margin-bottom:1px;}
+.hopt small{opacity:.55;}
+.hnote{margin-top:10px;font-size:.72rem;opacity:.45;font-style:italic;}
+.tips-sec{padding:44px 0;background:var(--sand);}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+.tip{background:white;border-radius:12px;padding:14px;font-size:.8rem;color:var(--text-mid);display:flex;gap:9px;align-items:flex-start;box-shadow:0 1px 8px rgba(0,0,0,.04);}
+.tip-i{font-size:1rem;flex-shrink:0;margin-top:1px;}
+footer{background:var(--text-dark);color:rgba(255,255,255,.33);text-align:center;padding:22px;font-size:.75rem;}
+@media(max-width:600px){
+  .hero{padding:40px 20px;}
+  .hero-stats{gap:22px;}
+  .hotel-strip,.must-banner,.cat-legend{padding:15px 18px;}
+  .day-header{flex-wrap:wrap;}
+  .day-meta{margin-left:0;flex-direction:row;flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">🌴 Seyahat Planı · 2 Kişi · Motorla</div>
+  <h1>BALİ<br><em>Haziran</em></h1>
+  <p class="hero-sub">13 – 18 Haziran &nbsp;·&nbsp; 5 Gece &nbsp;·&nbsp; 2 Bölge &nbsp;·&nbsp; 31 Durak</p>
+  <div class="hero-stats">
+    <div><div class="stat-num">6</div><div class="stat-label">Gün</div></div>
+    <div><div class="stat-num">31</div><div class="stat-label">Durak</div></div>
+    <div><div class="stat-num">7</div><div class="stat-label">Tapınak</div></div>
+    <div><div class="stat-num">2</div><div class="stat-label">Bölge</div></div>
+  </div>
+</div>
+
+<div class="must-banner">
+  <span class="mb-label">🔴 Olmazsa Olmaz</span>
+  <span class="must-pill">🛕 Lempuyang — Cennet Kapısı</span>
+  <span class="must-pill">🛕 Besakih — Ana Tapınak</span>
+  <span class="must-pill">💧 Tirta Empul</span>
+  <span style="font-size:.75rem;color:rgba(255,255,255,.55);margin-left:8px">Beach club fedakarlığı yapılarak plana alındı ✓</span>
+</div>
+
+<div class="hotel-strip">
+  <span class="hotel-strip-label">📍 Konaklama</span>
+  <div class="h-item"><div class="h-dot" style="background:var(--day1)"></div><div class="h-info"><strong>Ubud Merkez</strong><small>13–16 Haziran · 3 Gece</small></div></div>
+  <div class="h-item"><div class="h-dot" style="background:var(--day5)"></div><div class="h-info"><strong>Canggu / Echo Beach</strong><small>16–18 Haziran · 2 Gece</small></div></div>
+</div>
+
+<div class="cat-legend">
+  <span class="cl-label">Kategori</span>
+  <span class="cl-item">🛕 Tapınak</span>
+  <span class="cl-item">🌿🌾 Doğa</span>
+  <span class="cl-item">💧💦 Su</span>
+  <span class="cl-item">🪂 Aktivite</span>
+  <span class="cl-item">🍽️ Restoran</span>
+  <span class="cl-item">🏖️ Beach Club</span>
+  <span class="cl-item">🍺🥂 Bar</span>
+  <span class="cl-item">🏘️ Kültür</span>
+  <span class="cl-item">🛒 Market/Kafe</span>
+  <span class="cl-item" style="color:#C1440E;font-weight:600">🔴 = Olmazsa Olmaz</span>
+</div>
+
+<div style="padding:40px 0 16px">
+<div class="container">
+  <div class="section-title">Günlük Plan</div>
+  <p class="section-sub">
+    <span style="background:#FFF0F0;color:#C1440E;padding:2px 8px;border-radius:6px;font-size:.72rem;font-weight:600">🔴 Olmazsa Olmaz</span>&nbsp;
+    <span style="background:#FFF8E1;color:#856404;padding:2px 8px;border-radius:6px;font-size:.72rem">⭐ Bizim Önerimiz</span>&nbsp;&nbsp;
+    Haritadaki numaralarla birebir eşleşiyor
+  </p>
+  <div class="day-filter">
+    <button class="fbtn active" style="color:var(--green-dark);border-color:var(--green-dark)" onclick="filterDay('all',this)">Tümü</button>
+    <button class="fbtn" style="color:var(--day1);border-color:var(--day1)" onclick="filterDay(1,this)">Gün 1</button>
+    <button class="fbtn" style="color:var(--day2);border-color:var(--day2)" onclick="filterDay(2,this)">Gün 2</button>
+    <button class="fbtn" style="color:var(--day3);border-color:var(--day3)" onclick="filterDay(3,this)">Gün 3</button>
+    <button class="fbtn" style="color:var(--day4);border-color:var(--day4)" onclick="filterDay(4,this)">Gün 4</button>
+    <button class="fbtn" style="color:var(--day5);border-color:var(--day5)" onclick="filterDay(5,this)">Gün 5</button>
+    <button class="fbtn" style="color:var(--day6);border-color:var(--day6)" onclick="filterDay(6,this)">Gün 6</button>
+  </div>
+  <div class="days-grid">
+
+    <!-- GÜN 1 -->
+    <div class="day-card" style="border-color:var(--day1)" data-day="1">
+      <div class="day-header">
+        <div class="day-num" style="color:var(--day1)">01</div>
+        <div class="day-info"><div class="date">13 Haziran, Cuma</div><h3>Ubud'a Varış &amp; Şehir Keşfi</h3></div>
+        <div class="day-meta"><span class="region-badge" style="background:var(--day1)">📍 Ubud</span><span class="night-badge">🌙 Ubud'da kal</span></div>
+      </div>
+      <div class="stops">
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day1)">1</div><div class="scat-sym">🍽️</div></div>
+          <div><div class="sname">Alchemy Bali <span class="sbadge sbadge-cat">Restoran</span></div><div class="stime">Varış sonrası öğle</div><div class="stip">Ubud'un ikonik vegan restoranı. İlk durak, enerji doldurun.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day1)">2</div><div class="scat-sym">🛕</div></div>
+          <div><div class="sname">Pura Taman Kemuda Saraswati <span class="sbadge sbadge-cat">Tapınak</span></div><div class="stime">14:00 – 16:00</div><div class="stip">Lotus havuzundaki tapınak. Ubud merkezinde, yürüme mesafesinde.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day1)">3</div><div class="scat-sym">🌿</div></div>
+          <div><div class="sname">Monkey Forest <span class="sbadge sbadge-cat">Doğa</span></div><div class="stime">16:00 – 18:00</div><div class="stip hot">⚠️ Çanta, gözlük, telefonu saklayın — maymunlar alır! 🙈</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day1)">4</div><div class="scat-sym">🍽️</div></div>
+          <div><div class="sname">Uma Garden <span class="sbadge sbadge-cat">Restoran</span></div><div class="stime">Akşam yemeği</div><div class="stip">Bahçe içinde romantik atmosfer. Ubud'un en güzel restoranlarından.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GÜN 2 -->
+    <div class="day-card" style="border-color:var(--day2)" data-day="2">
+      <div class="day-header">
+        <div class="day-num" style="color:var(--day2)">02</div>
+        <div class="day-info"><div class="date">14 Haziran, Cumartesi</div><h3>Pirinç Tarlaları, Swing &amp; Tirta Empul</h3></div>
+        <div class="day-meta"><span class="region-badge" style="background:var(--day2)">📍 Ubud Çevresi</span><span class="night-badge">🌙 Ubud'da kal</span></div>
+      </div>
+      <div class="stops">
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day2)">5</div><div class="scat-sym">🌿</div></div>
+          <div><div class="sname">Campuhan Ridge Walk <span class="sbadge sbadge-add">⭐ Eklendi</span></div><div class="stime">07:00 – 08:30</div><div class="stip">Ubud'un en güzel sabah yürüyüşü. Erken git, serin ve sakin olur.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day2)">6</div><div class="scat-sym">🌾</div></div>
+          <div><div class="sname">Tegalalang Pirinç Tarlaları <span class="sbadge sbadge-cat">Doğa</span></div><div class="stime">09:00 – 10:30</div><div class="stip hot">Sabah ışığında inanılmaz fotoğraflar. Kalabalık öncesi git!</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day2)">7</div><div class="scat-sym">🪂</div></div>
+          <div><div class="sname">Alas Harum Bali <span class="sbadge sbadge-cat">Aktivite</span></div><div class="stime">10:30 – 13:00</div><div class="stip hot">Online bilet al! Swing + Zipline. Tegalalang'a 5 dk mesafede.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day2)">8</div><div class="scat-sym">💧</div></div>
+          <div><div class="sname">Tirta Empul Tapınağı <span class="sbadge sbadge-must">🔴 Olmazsa Olmaz</span></div><div class="stime">14:00 – 16:30</div><div class="stip hot">Kutsal su arınma ritüeli! Sırtı kapatan kıyafet + sarong şart. Deneyimleyin.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day2)">9</div><div class="scat-sym">🍽️</div></div>
+          <div><div class="sname">Warung Gauri <span class="sbadge sbadge-cat">Restoran</span></div><div class="stime">Akşam yemeği</div><div class="stip">Otantik Balinese mutfağı. Lokal fiyat, harika lezzet.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GÜN 3 -->
+    <div class="day-card" style="border-color:var(--day3)" data-day="3">
+      <div class="day-header">
+        <div class="day-num" style="color:var(--day3)">03</div>
+        <div class="day-info"><div class="date">15 Haziran, Pazar</div><h3>Doğu Bali — Cennet Kapısı &amp; Ana Tapınak</h3></div>
+        <div class="day-meta"><span class="region-badge" style="background:var(--day3)">📍 Doğu Bali</span><span class="night-badge">🌙 Ubud'da kal</span></div>
+      </div>
+      <div class="stops">
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day3)">10</div><div class="scat-sym">🛕</div></div>
+          <div><div class="sname">Lempuyang — Cennet Kapısı <span class="sbadge sbadge-must">🔴 Olmazsa Olmaz</span></div><div class="stime">05:30 yola çık → 07:00 orada</div><div class="stip hot">⚠️ EN ERKEN DUR! Öğlen kuyruğu 3+ saat uzuyor. Erken gidin, fotoğraf çekin, çıkın.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day3)">11</div><div class="scat-sym">💧</div></div>
+          <div><div class="sname">Tirta Gangga Su Sarayı <span class="sbadge sbadge-cat">Doğa &amp; Kültür</span></div><div class="stime">09:30 – 11:30</div><div class="stip">Lotus havuzları ve fıskiyeli kraliyet bahçeleri. Doğu Bali'nin incisi.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day3)">12</div><div class="scat-sym">🛕</div></div>
+          <div><div class="sname">Besakih — Ana Tapınak <span class="sbadge sbadge-must">🔴 Olmazsa Olmaz</span></div><div class="stime">12:30 – 15:00</div><div class="stip hot">⚠️ Rehber zorunlu — fiyatı girişte önceden konuşun. Agung Yanardağı eteklerinde eşsiz manzara.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day3)">13</div><div class="scat-sym">🏘️</div></div>
+          <div><div class="sname">Penglipuran Village <span class="sbadge sbadge-cat">Kültür</span></div><div class="stime">15:30 – 17:00 (dönüş yolunda)</div><div class="stip">Bali'nin en iyi korunan geleneksel köyü. Ubud'a dönerken uğrayın.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GÜN 4 -->
+    <div class="day-card" style="border-color:var(--day4)" data-day="4">
+      <div class="day-header">
+        <div class="day-num" style="color:var(--day4)">04</div>
+        <div class="day-info"><div class="date">16 Haziran, Pazartesi</div><h3>Kuzey Bali &amp; Canggu'ya Geçiş</h3></div>
+        <div class="day-meta"><span class="region-badge" style="background:var(--day4)">📍 Kuzey → Canggu</span><span class="night-badge">🌙 Canggu'da kal</span></div>
+      </div>
+      <div class="stops">
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day4)">14</div><div class="scat-sym">🌾</div></div>
+          <div><div class="sname">Jatiluwih Pirinç Tarlaları <span class="sbadge sbadge-cat">Doğa</span></div><div class="stime">08:00 – 09:30</div><div class="stip">UNESCO mirası. Tegalalang'dan çok daha geniş ve otantik. Kuzey yolunda.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day4)">15</div><div class="scat-sym">🛕</div></div>
+          <div><div class="sname">Pura Ulun Danu Beratan — Bedugul <span class="sbadge sbadge-cat">Tapınak</span></div><div class="stime">10:00 – 12:00</div><div class="stip">Göl üzerindeki ikonik tapınak. Sabah sisi varsa masalsı görünüyor.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day4)">16</div><div class="scat-sym">💦</div></div>
+          <div><div class="sname">Gitgit Waterfall <span class="sbadge sbadge-cat">Doğa</span></div><div class="stime">12:30 – 14:00</div><div class="stip">Kuzey Bali'nin şelalesi. Yürüyüş ~20 dk, serinlemek için harika!</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day4)">17</div><div class="scat-sym">🛕</div></div>
+          <div><div class="sname">Tanah Lot <span class="sbadge sbadge-cat">Tapınak</span></div><div class="stime">15:30 – 17:00</div><div class="stip">Canggu'ya giderken tam yol üzeri. Günbatımı çok kalabalık, öğleden sonra git.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day4)">18</div><div class="scat-sym">🍺</div></div>
+          <div><div class="sname">Old Man's Bar <span class="sbadge sbadge-cat">Bar</span></div><div class="stime">20:00 – Gece</div><div class="stip">Canggu'ya varış gecesi. Echo Beach'e sıfır, canlı müzik.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GÜN 5 -->
+    <div class="day-card" style="border-color:var(--day5)" data-day="5">
+      <div class="day-header">
+        <div class="day-num" style="color:var(--day5)">05</div>
+        <div class="day-info"><div class="date">17 Haziran, Salı</div><h3>Uluwatu — Sahil, Kecak &amp; Son Gece</h3></div>
+        <div class="day-meta"><span class="region-badge" style="background:var(--day5)">📍 Uluwatu &amp; Canggu</span><span class="night-badge">🌙 Canggu'da kal</span></div>
+      </div>
+      <div class="stops">
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day5)">19</div><div class="scat-sym">🏖️</div></div>
+          <div><div class="sname">Thomas Beach <span class="sbadge sbadge-cat">Plaj</span></div><div class="stime">09:00 – 11:00</div><div class="stip">Uluwatu'nun gizli plajı. Merdivenden inin, kalabalık değil, turkuaz su.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day5)">20</div><div class="scat-sym">🍽️</div></div>
+          <div><div class="sname">El Kabron <span class="sbadge sbadge-cat">Restoran/Bar</span></div><div class="stime">11:30 – 13:00</div><div class="stip">Uçurumun kenarında İspanyol-Bali füzyon. Bali'nin en dramatik manzaralı yeri.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day5)">21</div><div class="scat-sym">🏖️</div></div>
+          <div><div class="sname">Finn's Beach Club <span class="sbadge sbadge-cat">Beach Club</span></div><div class="stime">13:30 – 15:00</div><div class="stip">Uçurumdan yürüyerek gizli koy. Beyaz kum + turkuaz su.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day5)">22</div><div class="scat-sym">🏖️</div></div>
+          <div><div class="sname">Savaya Bali <span class="sbadge sbadge-cat">Beach Club</span></div><div class="stime">15:00 – 17:00</div><div class="stip">Uluwatu'nun en lüks beach club'ı. Sonsuzluk havuzu + okyanus manzarası.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day5)">23</div><div class="scat-sym">🛕</div></div>
+          <div><div class="sname">Uluwatu Tapınağı + Kecak Dansı 🔥 <span class="sbadge sbadge-cat">Tapınak</span></div><div class="stime">17:30 – 20:00</div><div class="stip hot">⚠️ Kecak 18:00 başlar — bilet önceden al! Günbatımında ateş dansı = Bali'nin en unutulmaz anı 🐒 Çanta motorda kalsın.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day5)">24</div><div class="scat-sym">🍺</div></div>
+          <div><div class="sname">Hatch Uluwatu <span class="sbadge sbadge-cat">Bar</span></div><div class="stime">20:30 – 22:00</div><div class="stip">Dönmeden önce son kadeh. Sahil bar, harika atmosfer.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day5)">25</div><div class="scat-sym">🏖️</div></div>
+          <div><div class="sname">La Brisa / The Lawn Canggu <span class="sbadge sbadge-cat">Beach Club</span></div><div class="stime">Gece (Canggu'ya dönünce)</div><div class="stip">La Brisa = bambu tasarım şov. The Lawn = daha samimi. İkisi de Echo Beach'te.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GÜN 6 -->
+    <div class="day-card" style="border-color:var(--day6)" data-day="6">
+      <div class="day-header">
+        <div class="day-num" style="color:var(--day6)">06</div>
+        <div class="day-info"><div class="date">18 Haziran, Çarşamba</div><h3>Son Sabah — Canggu, Seminyak ✈️</h3></div>
+        <div class="day-meta"><span class="region-badge" style="background:var(--day6)">📍 Canggu → Seminyak → HVL</span><span class="night-badge">✈️ 16:25 Uçuş</span></div>
+      </div>
+      <div class="stops">
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day6)">26</div><div class="scat-sym">🍽️</div></div>
+          <div><div class="sname">Luigi's Hot Pizza Canggu <span class="sbadge sbadge-cat">Restoran</span></div><div class="stime">08:30 – 09:30</div><div class="stip">Sabah erken açık. Canggu'da klasik brunch durağı.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day6)">27</div><div class="scat-sym">🛒</div></div>
+          <div><div class="sname">Love Anchor Market <span class="sbadge sbadge-cat">Market</span></div><div class="stime">09:30 – 10:30</div><div class="stip">Canggu'nun hipster marketi. Hediyelik için son şans.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day6)">28</div><div class="scat-sym">🛒</div></div>
+          <div><div class="sname">Gigi Susu + Milk &amp; Honey <span class="sbadge sbadge-cat">Kafe</span></div><div class="stime">10:30 – 11:30</div><div class="stip">Gigi Susu = viral tatlı noktası. Milk &amp; Honey = klasik Seminyak brunch.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day6)">29</div><div class="scat-sym">🏖️</div></div>
+          <div><div class="sname">Potato Head Beach Club <span class="sbadge sbadge-cat">Beach Club</span></div><div class="stime">11:30 – 13:00</div><div class="stip">Son öğle + son plaj anı. Seminyak'ın ikonik beach club'ı.</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:var(--day6)">30</div><div class="scat-sym">🥂</div></div>
+          <div><div class="sname">Sand Bar <span class="sbadge sbadge-cat">Bar</span></div><div class="stime">13:00 – 13:30</div><div class="stip">Son veda kadehi sahilde. Sonra direkt havalimanı!</div></div>
+        </div>
+        <div class="stop">
+          <div class="smarker"><div class="snum" style="background:#E05540">✈</div><div class="scat-sym">✈️</div></div>
+          <div><div class="sname flight-stop">🛫 Ngurah Rai Havalimanı</div><div class="stime">14:00 — Kesin yola çık!</div><div class="stip hot">Canggu → Havalimanı ~35 dk motor. 16:25 uçuşa rahat yetişirsiniz.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- MAP -->
+<div class="map-sec">
+  <div class="container">
+    <div class="section-title">Bali Haritası</div>
+    <p class="section-sub">Her gün farklı renk · Numaralar yukarıdaki sırayla eşleşiyor · Marker'a tıklayarak detay görün</p>
+    <div id="bali-map"></div>
+    <div class="legend">
+      <div class="leg"><div class="leg-dot" style="background:var(--day1)"></div>Gün 1 — Ubud Merkez</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--day2)"></div>Gün 2 — Tegalalang, Alas Harum, Tirta Empul</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--day3)"></div>Gün 3 — Doğu Bali (Lempuyang, Tirta Gangga, Besakih)</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--day4)"></div>Gün 4 — Kuzey Bali &amp; Canggu</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--day5)"></div>Gün 5 — Uluwatu</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--day6)"></div>Gün 6 — Canggu &amp; Seminyak</div>
+    </div>
+    <div class="map-cat-row">
+      <span class="mcl">Semboller: 🛕 Tapınak</span><span class="mcl">🌿🌾 Doğa</span><span class="mcl">💧💦 Su</span><span class="mcl">🪂 Aktivite</span><span class="mcl">🍽️ Restoran</span><span class="mcl">🏖️ Beach Club</span><span class="mcl">🍺🥂 Bar</span><span class="mcl">🏘️ Kültür</span><span class="mcl">🛒 Kafe/Market</span><span class="mcl" style="color:#C1440E;font-weight:600">🔴 halka = Olmazsa Olmaz</span>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="cat-sec">
+  <div class="container">
+    <div class="section-title">Kategori Özeti</div>
+    <p class="section-sub">Renkli nokta hangi güne ait olduğunu gösterir</p>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <h4>🛕 Tapınaklar (7)</h4>
+        <div class="ci"><div class="cdot" style="background:var(--day1)"></div>Pura Taman Kemuda Saraswati</div>
+        <div class="ci"><div class="cdot" style="background:var(--day2)"></div>Tirta Empul <span class="must-tag">🔴 Must</span></div>
+        <div class="ci"><div class="cdot" style="background:var(--day3)"></div>Lempuyang — Cennet Kapısı <span class="must-tag">🔴 Must</span></div>
+        <div class="ci"><div class="cdot" style="background:var(--day3)"></div>Besakih — Ana Tapınak <span class="must-tag">🔴 Must</span></div>
+        <div class="ci"><div class="cdot" style="background:var(--day4)"></div>Pura Ulun Danu Beratan</div>
+        <div class="ci"><div class="cdot" style="background:var(--day4)"></div>Tanah Lot</div>
+        <div class="ci"><div class="cdot" style="background:var(--day5)"></div>Uluwatu Temple</div>
+      </div>
+      <div class="cat-card">
+        <h4>🌿 Doğa &amp; Kültür (9)</h4>
+        <div class="ci"><div class="cdot" style="background:var(--day1)"></div>Monkey Forest</div>
+        <div class="ci"><div class="cdot" style="background:var(--day2)"></div>Campuhan Ridge Walk ⭐</div>
+        <div class="ci"><div class="cdot" style="background:var(--day2)"></div>Tegalalang Pirinç Tarlaları</div>
+        <div class="ci"><div class="cdot" style="background:var(--day2)"></div>Alas Harum (Swing/Zipline)</div>
+        <div class="ci"><div class="cdot" style="background:var(--day3)"></div>Tirta Gangga Su Sarayı</div>
+        <div class="ci"><div class="cdot" style="background:var(--day3)"></div>Penglipuran Village</div>
+        <div class="ci"><div class="cdot" style="background:var(--day4)"></div>Jatiluwih (UNESCO)</div>
+        <div class="ci"><div class="cdot" style="background:var(--day4)"></div>Gitgit Waterfall</div>
+        <div class="ci"><div class="cdot" style="background:var(--day5)"></div>Thomas Beach</div>
+      </div>
+      <div class="cat-card">
+        <h4>🏖️ Beach Club &amp; Bar (9)</h4>
+        <div class="ci"><div class="cdot" style="background:var(--day4)"></div>Old Man's Bar</div>
+        <div class="ci"><div class="cdot" style="background:var(--day5)"></div>El Kabron</div>
+        <div class="ci"><div class="cdot" style="background:var(--day5)"></div>Finn's Beach Club</div>
+        <div class="ci"><div class="cdot" style="background:var(--day5)"></div>Savaya Bali</div>
+        <div class="ci"><div class="cdot" style="background:var(--day5)"></div>Hatch Uluwatu</div>
+        <div class="ci"><div class="cdot" style="background:var(--day5)"></div>La Brisa &amp; The Lawn</div>
+        <div class="ci"><div class="cdot" style="background:var(--day6)"></div>Potato Head Beach Club</div>
+        <div class="ci"><div class="cdot" style="background:var(--day6)"></div>Sand Bar</div>
+        <div class="ci ci-note">Cretya Ubud → Tirta Empul için çıkarıldı</div>
+      </div>
+      <div class="cat-card">
+        <h4>🍽️ Yeme &amp; İçme (7)</h4>
+        <div class="ci"><div class="cdot" style="background:var(--day1)"></div>Alchemy Bali (vegan)</div>
+        <div class="ci"><div class="cdot" style="background:var(--day1)"></div>Uma Garden</div>
+        <div class="ci"><div class="cdot" style="background:var(--day2)"></div>Warung Gauri</div>
+        <div class="ci"><div class="cdot" style="background:var(--day6)"></div>Luigi's Hot Pizza</div>
+        <div class="ci"><div class="cdot" style="background:var(--day6)"></div>Love Anchor Market</div>
+        <div class="ci"><div class="cdot" style="background:var(--day6)"></div>Gigi Susu</div>
+        <div class="ci"><div class="cdot" style="background:var(--day6)"></div>Milk &amp; Honey Bali</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOTELS -->
+<div class="hotel-sec">
+  <div class="container">
+    <div class="section-title">🏨 Otel Bölge Önerileri</div>
+    <p class="section-sub">Konumu bize yazın, özel seçenekler sunalım.</p>
+    <div class="hgrid">
+      <div class="hcard">
+        <h4>📍 Ubud — 3 Gece</h4>
+        <p class="hnights">13–16 Haziran</p>
+        <div class="hopt"><strong>🏆 Monkey Forest Rd. / Hanoman</strong><small>Merkeze yürüme mesafesi. En pratik konum.</small></div>
+        <div class="hopt"><strong>🌿 Campuhan / Penestanan</strong><small>Daha sakin, pirinç tarlası manzaralı. Ridge Walk'a sıfır.</small></div>
+        <div class="hopt"><strong>🛕 Jl. Bisma</strong><small>En iyi restoran sokağı, canlı ama merkezi.</small></div>
+        <p class="hnote">Not: 3. gün 05:30'da çıkacaksınız. Merkezi konum önemli.</p>
+      </div>
+      <div class="hcard">
+        <h4>📍 Canggu — 2 Gece</h4>
+        <p class="hnights">16–18 Haziran</p>
+        <div class="hopt"><strong>🏄 Echo Beach / Batu Bolong</strong><small>Old Man's, La Brisa, The Lawn yürüme mesafesinde.</small></div>
+        <div class="hopt"><strong>🌴 Berawa Beach</strong><small>Daha sakin, Finn's'e yakın.</small></div>
+        <div class="hopt"><strong>☕ Jl. Pantai Batu Bolong</strong><small>Kafeler, Love Anchor — yürüme mesafesinde.</small></div>
+        <p class="hnote">Not: 18 Haziran 14:00'de yola çıkın. ~35 dk motor.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="tips-sec">
+  <div class="container">
+    <div class="section-title">💡 Motorcu İpuçları</div>
+    <p class="section-sub" style="margin-bottom:16px">Bali'yi motorla gezenlere</p>
+    <div class="tips-grid">
+      <div class="tip"><span class="tip-i">🐒</span>Uluwatu ve Monkey Forest'ta çanta, gözlük, telefonu motorda bırakın.</div>
+      <div class="tip"><span class="tip-i">⏰</span>Lempuyang için 05:30'da Ubud'dan çıkın — kuyruk öğleden sonra 3+ saat.</div>
+      <div class="tip"><span class="tip-i">🎟️</span>Alas Harum swing ve Kecak Dansı için kesinlikle önceden online bilet alın.</div>
+      <div class="tip"><span class="tip-i">🗺️</span>Maps.me'yi offline indirin. Doğu Bali'de internet kesiliyor.</div>
+      <div class="tip"><span class="tip-i">🛕</span>Tüm tapınaklarda sarong zorunlu. Girişte kiralık var (~15-20k IDR).</div>
+      <div class="tip"><span class="tip-i">⛽</span>Doğu ve Kuzey Bali öncesi tankı doldurun, istasyonlar seyrek.</div>
+      <div class="tip"><span class="tip-i">💰</span>Besakih'te rehber zorunlu — fiyatı girişte pazarlık edin.</div>
+      <div class="tip"><span class="tip-i">✈️</span>18 Haziran 14:00'de kesin çıkın. Canggu → HVL ~35 dk.</div>
+    </div>
+  </div>
+</div>
+
+<footer>🌴 Bali Seyahat Planı · 13–18 Haziran · 31 Durak · 7 Tapınak · 2 Bölge · İyi Tatiller! 🏍️</footer>
+
+<script>
+var map=L.map('bali-map',{center:[-8.56,115.26],zoom:10});
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
+  attribution:'&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
+  subdomains:'abcd',maxZoom:19
+}).addTo(map);
+
+var DC={1:'#3DAA6E',2:'#E8A020',3:'#E05540',4:'#3A7BD5',5:'#8B5CF6',6:'#0EA5A0'};
+var DL={1:'Gün 1',2:'Gün 2',3:'Gün 3',4:'Gün 4',5:'Gün 5',6:'Gün 6'};
+
+function mkIcon(n,c,sym,must){
+  var brd=must?'border:3px solid #C1440E;box-shadow:0 0 0 2px rgba(193,68,14,.4),0 4px 12px rgba(0,0,0,.28);':'border:2.5px solid white;box-shadow:0 3px 10px rgba(0,0,0,.22);';
+  return L.divIcon({
+    className:'',
+    html:'<div style="display:flex;flex-direction:column;align-items:center;gap:1px">'
+      +'<div style="background:'+c+';color:white;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:10px;'+brd+'font-family:sans-serif">'+n+'</div>'
+      +'<div style="font-size:13px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))">'+sym+'</div>'
+      +'</div>',
+    iconSize:[30,46],iconAnchor:[15,46],popupAnchor:[0,-48]
+  });
+}
+
+var places=[
+  {n:1,d:1,lat:-8.5169,lng:115.2648,name:'Alchemy Bali',cat:'🍽️ Restoran',sym:'🍽️',must:false},
+  {n:2,d:1,lat:-8.5074,lng:115.2624,name:'Pura Taman Kemuda Saraswati',cat:'🛕 Tapınak',sym:'🛕',must:false},
+  {n:3,d:1,lat:-8.5192,lng:115.2589,name:'Monkey Forest',cat:'🌿 Doğa',sym:'🌿',must:false},
+  {n:4,d:1,lat:-8.5089,lng:115.2636,name:'Uma Garden',cat:'🍽️ Restoran',sym:'🍽️',must:false},
+  {n:5,d:2,lat:-8.5000,lng:115.2490,name:'Campuhan Ridge Walk',cat:'🌿 Doğa',sym:'🌿',must:false},
+  {n:6,d:2,lat:-8.4317,lng:115.2793,name:'Tegalalang Pirinç Tarlaları',cat:'🌾 Doğa',sym:'🌾',must:false},
+  {n:7,d:2,lat:-8.4398,lng:115.2810,name:'Alas Harum Bali',cat:'🪂 Aktivite',sym:'🪂',must:false},
+  {n:8,d:2,lat:-8.4156,lng:115.3153,name:'Tirta Empul Tapınağı',cat:'💧 Tapınak',sym:'💧',must:true},
+  {n:9,d:2,lat:-8.5085,lng:115.2645,name:'Warung Gauri',cat:'🍽️ Restoran',sym:'🍽️',must:false},
+  {n:10,d:3,lat:-8.3930,lng:115.6310,name:'Lempuyang — Cennet Kapısı',cat:'🛕 Tapınak',sym:'🛕',must:true},
+  {n:11,d:3,lat:-8.4110,lng:115.5600,name:'Tirta Gangga Su Sarayı',cat:'💧 Doğa',sym:'💧',must:false},
+  {n:12,d:3,lat:-8.3738,lng:115.4513,name:'Besakih Ana Tapınak',cat:'🛕 Tapınak',sym:'🛕',must:true},
+  {n:13,d:3,lat:-8.4274,lng:115.3601,name:'Penglipuran Village',cat:'🏘️ Kültür',sym:'🏘️',must:false},
+  {n:14,d:4,lat:-8.3700,lng:115.1330,name:'Jatiluwih Pirinç Tarlaları',cat:'🌾 Doğa',sym:'🌾',must:false},
+  {n:15,d:4,lat:-8.2750,lng:115.1670,name:'Pura Ulun Danu Beratan',cat:'🛕 Tapınak',sym:'🛕',must:false},
+  {n:16,d:4,lat:-8.2130,lng:115.1410,name:'Gitgit Waterfall',cat:'💦 Doğa',sym:'💦',must:false},
+  {n:17,d:4,lat:-8.6212,lng:115.0868,name:'Tanah Lot',cat:'🛕 Tapınak',sym:'🛕',must:false},
+  {n:18,d:4,lat:-8.6510,lng:115.1300,name:"Old Man's Bar",cat:'🍺 Bar',sym:'🍺',must:false},
+  {n:19,d:5,lat:-8.8140,lng:115.0880,name:'Thomas Beach',cat:'🏖️ Plaj',sym:'🏖️',must:false},
+  {n:20,d:5,lat:-8.8010,lng:115.0950,name:'El Kabron',cat:'🍽️ Restoran',sym:'🍽️',must:false},
+  {n:21,d:5,lat:-8.8310,lng:115.0870,name:"Finn's Beach Club",cat:'🏖️ Beach Club',sym:'🏖️',must:false},
+  {n:22,d:5,lat:-8.8345,lng:115.0930,name:'Savaya Bali',cat:'🏖️ Beach Club',sym:'🏖️',must:false},
+  {n:23,d:5,lat:-8.8291,lng:115.0849,name:'Uluwatu Temple + Kecak 🔥',cat:'🛕 Tapınak',sym:'🛕',must:false},
+  {n:24,d:5,lat:-8.8265,lng:115.0865,name:'Hatch Uluwatu',cat:'🍺 Bar',sym:'🍺',must:false},
+  {n:25,d:5,lat:-8.6570,lng:115.1385,name:'La Brisa & The Lawn',cat:'🏖️ Beach Club',sym:'🏖️',must:false},
+  {n:26,d:6,lat:-8.6448,lng:115.1370,name:"Luigi's Hot Pizza",cat:'🍽️ Restoran',sym:'🍽️',must:false},
+  {n:27,d:6,lat:-8.6449,lng:115.1395,name:'Love Anchor Market',cat:'🛒 Market',sym:'🛒',must:false},
+  {n:28,d:6,lat:-8.6892,lng:115.1638,name:'Gigi Susu + Milk & Honey',cat:'🛒 Kafe',sym:'🛒',must:false},
+  {n:29,d:6,lat:-8.6843,lng:115.1595,name:'Potato Head Beach Club',cat:'🏖️ Beach Club',sym:'🏖️',must:false},
+  {n:30,d:6,lat:-8.6875,lng:115.1625,name:'Sand Bar',cat:'🥂 Bar',sym:'🥂',must:false},
+  {n:31,d:6,lat:-8.7482,lng:115.1672,name:'Ngurah Rai Havalimanı',cat:'✈️ Uçuş',sym:'✈️',must:false}
+];
+
+places.forEach(function(p){
+  L.marker([p.lat,p.lng],{icon:mkIcon(p.n,DC[p.d],p.sym,p.must)}).addTo(map)
+    .bindPopup('<div style="font-family:sans-serif;min-width:165px">'
+      +(p.must?'<div style="background:#FFF0F0;color:#C1440E;font-size:.62rem;font-weight:700;padding:3px 7px;border-radius:5px;margin-bottom:5px;letter-spacing:.5px">🔴 OLMAZSA OLMAZ</div>':'')
+      +'<div style="font-size:.62rem;color:#999;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px">'+DL[p.d]+' · Durak '+p.n+'</div>'
+      +'<div style="font-weight:700;font-size:.9rem;margin-bottom:2px">'+p.name+'</div>'
+      +'<div style="font-size:.76rem;color:#777">'+p.cat+'</div>'
+      +'</div>');
+});
+
+function filterDay(day,btn){
+  document.querySelectorAll('.fbtn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  document.querySelectorAll('.day-card').forEach(function(c){
+    c.style.display=(day==='all'||c.dataset.day==day)?'':'none';
+  });
+}
+</script>
+</body>
+</html>
